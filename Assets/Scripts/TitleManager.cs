@@ -2,29 +2,29 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Collections;
 
 
 public class TitleManager : MonoBehaviour
-
 {
-    public string sceneName;//スタートボタンを押して読み込むシーン名
+    public string sceneName; //スタートボタンを押して読み込むシーン名
 
     public GameObject startButton; //スタートボタンオブジェクト
     public GameObject continueButton; //コンテニューボタンオブジェクト
-                           
-   
-    // public InputAction submitAction; //決定のInputAction;
-    // private void OnEnable()
+
+    //public InputAction submitAction; //決定のInputAction;
+
+    //void OnEnable()
     //{
-    // submitAction.Enable();//InputActionを有効化
-    // }
-    // private void OnDisable()
+    //    submitAction.Enable(); //InputActionを有効化
+    //}
+    //void OnDisable()
     //{
-    //    submitAction.Disable();//InputActionを無効化
+    //    submitAction.Disable(); //InputActionを無効化
     //}
 
-    //InputSyastem?Actionsで決めたUIマップのSubmitアクションが押されたとき
-    void OnSubmit(InputValue yaluse)
+    //InputSystem?Actionsで決めたUIマップのSubmitアクションが押されたとき
+    void OnSubmit(InputValue valuse)
     {
         Load();
     }
@@ -32,50 +32,60 @@ public class TitleManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //PlayerPrafsからJSON文字列をロード
+        // PlayerPrefsからJSON文字列をロード
         string jsonData = PlayerPrefs.GetString("SaveData");
 
-        //JSONデータが存在しない場合、エラーを回避し処理を中断
-        if(string.IsNullOrEmpty(jsonData))
+        // JSONデータが存在しない場合、エラーを回避し処理を中断
+        if (string.IsNullOrEmpty(jsonData))
         {
-            continueButton.GetComponent < Button >().interactable = false;//ボタン機能を無効
+            continueButton.GetComponent<Button>().interactable = false; //ボタン機能を無効
         }
 
-        SoundManager.currentSoundManager.StopBGM(); //BGMストップ
-        SoundManager.currentSoundManager.PlayBGM(BGMType.Title); //タイトルのBGMを再生 
+        //コルーチン
+        StartCoroutine(TitleBGMStartCol());
     }
 
     // Update is called once per frame
     void Update()
     {
-        //インスペクター上で登録したキーのいずれかがおされていたら成立
+        ////インスペクター上で登録したキーのいずれかがおされていたら成立
         //if (submitAction.WasPressedThisFrame())
-        // {
+        //{
         //    Load();
         //}
-        //列挙型のKeyboard型の値を変数kdに代入
-        //Keyboard kd = Keyboard.current;
-        //if (kd != null)//キーボードがつながっていれば
-        //{
-        //エンターキーがおされた状態
-        // if (kd.enterKey.wasPressedThisFrame)
-        //{
-        //Load();
-        //}
 
+        ////列挙型のKeyboard型の値を変数kbに代入
+        //Keyboard kb = Keyboard.current;
+        //if(kb != null) //キーボードがつながっていれば
+        //{
+        //    //エンターキーがおされた状態なら
+        //    if (kb.enterKey.wasPressedThisFrame)
+        //    {
+        //        Load();
+        //    }
         //}
     }
+
     //シーンを読み込むメソッド作成
     public void Load()
     {
-        SaveDataManager.Initialize(); //セーブデータを初期化する
-        GameManager.totalScore = 0;//新しくゲームを始めるにあたってスコアをリセット
+        SaveDataManager.Initialize(); //セーブデータを初期化
+        //GameManager.totalScore = 0; //新しくゲームを始めるにあたってスコアをリセット
         SceneManager.LoadScene(sceneName);
     }
+
     //セーブデータを読み込んでから始める
     public void ContinueLoad()
     {
-        SaveDataManager.LoadGameData();
+        SaveDataManager.LoadGameData(); //セーブデータを読み込む
         SceneManager.LoadScene(sceneName);
+    }
+
+    //コルーチン
+    IEnumerator TitleBGMStartCol()
+    {
+        yield return new WaitForSeconds(1.0f);
+        //SoundManager.currentSoundManager.StopBGM();
+        SoundManager.currentSoundManager.PlayBGM(BGMType.Title);
     }
 }

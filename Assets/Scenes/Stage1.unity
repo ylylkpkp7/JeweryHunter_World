@@ -3723,8 +3723,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   nextSceneName: Result
-  isGameClear: 0
-  isGameOver: 0
+  isGameClear: 1
+  isGameOver: 1
 --- !u!4 &889730241
 Transform:
   m_ObjectHideFlags: 0
@@ -5292,7 +5292,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1238964363327926966, guid: 93132ec0cd9ac2a469f0583568fce43b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 51.92
+      value: 49.86
       objectReference: {fileID: 0}
     - target: {fileID: 1238964363327926966, guid: 93132ec0cd9ac2a469f0583568fce43b, type: 3}
       propertyPath: m_LocalPosition.y
